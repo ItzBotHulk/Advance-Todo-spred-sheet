@@ -1,90 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
-
 .spreadsheet-container {
+  width: 100%;
   padding: 1rem;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: auto;
-  min-height: 100vh;
-  background-color: #fff; /* matching standard unstyled body */
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
+  min-height: calc(100vh - 8rem);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+}
+
+/* Scrollbar specifically for the spreadsheet area to match theme */
+.spreadsheet-container::-webkit-scrollbar {
+  height: 10px;
+}
+.spreadsheet-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+}
+.spreadsheet-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .table-responsive {
   max-width: 100%;
+  margin-top: 1rem;
 }
 
 .tracker-table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
   font-size: 13px;
-  table-layout: fixed;
-  background-color: white;
+  background: transparent;
 }
 
 .tracker-table th, 
 .tracker-table td {
-  border: 1px solid #999;
+  border: 1px solid var(--glass-border);
   padding: 0;
   text-align: center;
   vertical-align: middle;
+  transition: all 0.2s ease;
 }
+
+/* Top Left/Right borders adjustment for rounded corners */
+.tracker-table thead tr:first-child th:first-child { border-top-left-radius: var(--radius-md); }
+.tracker-table thead tr:first-child th:last-child { border-top-right-radius: var(--radius-md); }
+.tracker-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius-md); }
+.tracker-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius-md); }
 
 /* Header styling */
 .header-top-row th, 
 .header-days-row th {
-  background-color: #d2e4e4; /* Light teal matching the image */
+  background: rgba(20, 20, 30, 0.8);
   font-weight: 600;
-  color: #111;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 2px solid rgba(255,255,255,0.05); /* slightly prominent bottom border for header */
 }
 
 .header-top-row .col-id {
-  width: 25px;
+  width: 40px;
 }
 
 .header-top-row .col-habit {
   width: 250px;
   text-align: left;
-  padding-left: 10px;
+  padding-left: 15px;
 }
 
 .header-top-row .col-days-comp {
-  width: 45px;
-  font-size: 11px;
-  line-height: 1.2;
+  width: 60px;
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .header-days-row .col-day {
-  width: 24px;
-  height: 24px;
-  font-size: 11px;
+  width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
 }
 
-/* Month and Year dropdown area */
+/* Select Dropdowns */
 .select-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 6px;
-  height: 26px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 .transparent-select {
-  background: transparent;
-  border: none;
-  font-weight: 600;
-  color: #0f7a77; /* Slight teal tint for the select text */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--accent-secondary);
   outline: none;
   cursor: pointer;
-  padding: 0;
-  font-size: 12px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
 }
 
-/* Body cells */
+.transparent-select:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.transparent-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Body Cells */
 .cell-id {
-  color: #555;
-  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
 }
 
 .cell-habit {
@@ -93,49 +131,107 @@
 
 .habit-input {
   width: 100%;
-  height: 26px; /* Row height matching image */
+  height: 36px;
   box-sizing: border-box;
   border: none;
-  padding: 0 10px;
-  font-size: 13px;
+  padding: 0 15px;
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
   background: transparent;
+  color: var(--text-primary);
   outline: none;
-  color: #111;
+  transition: all 0.3s;
+}
+
+.habit-input::placeholder {
+  color: var(--text-muted);
 }
 
 .habit-input:focus {
-  background-color: #fffbdd;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 2px 0 0 var(--accent-secondary);
 }
 
 .cell-checkbox {
   cursor: pointer;
-  height: 26px;
+  height: 36px;
+  position: relative;
 }
 
 .cell-checkbox:hover {
-  background-color: #f0f8ff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
+.cell-checkbox.active {
+  background: var(--success-glow);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* Hide standard checkbox completely */
 .day-checkbox {
-  cursor: pointer;
-  margin: 0;
-  width: 12px;
-  height: 12px;
-  pointer-events: none; /* Let the td handle the click to make it easier to tap */
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+  width: 0;
+  height: 0;
 }
 
-/* Row coloring */
+/* Custom Checkmark Icon for Active state */
+.cell-checkbox.active::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--success);
+  font-size: 16px;
+  font-weight: 700;
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Row coloring - alternate glass effect */
 .tracker-table tbody tr:nth-child(even) {
-  background-color: #f7f7f7;
+  background: rgba(255, 255, 255, 0.02);
 }
 
-.tracker-table tbody tr:nth-child(odd) {
-  background-color: #ffffff;
+.tracker-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
 
-/* Total column */
+/* Total Column */
 .cell-total {
   font-weight: 600;
-  font-size: 12px;
-  color: #333;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+/* Header Action area above table */
+.monitor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.monitor-title h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, white, var(--text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.monitor-title p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }

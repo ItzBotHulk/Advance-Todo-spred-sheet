@@ -1,0 +1,61 @@
+.chore-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chore-card.completed {
+  opacity: 0.7;
+}
+
+.chore-card h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  transition: color var(--transition-fast);
+}
+
+.strike-through {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.points-pill {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: white;
+  width: fit-content;
+}
+
+.bg-accent { background: var(--accent-primary); }
+.bg-success { background: var(--success); }
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+.chore-desc {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.avatar-xs {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.text-danger {
+  color: var(--danger);
+}

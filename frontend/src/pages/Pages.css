@@ -1,0 +1,27 @@
+.page-container {
+  padding-bottom: calc(var(--nav-height) + 20px);
+}
+
+.avatar-md {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--glass-border);
+}
+
+.rank-card {
+  align-items: center;
+}
+
+.rank-number {
+  font-size: 24px;
+  font-weight: 700;
+  width: 24px;
+  text-align: center;
+}
+
+.leaderboard-podium .top-rank {
+  border-color: var(--accent-primary);
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.15) 0%, rgba(26, 27, 40, 0.7) 100%);
+}

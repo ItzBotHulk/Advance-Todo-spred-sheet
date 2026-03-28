@@ -1,0 +1,117 @@
+.align-start { align-items: flex-start; }
+.align-end { align-items: flex-end; }
+.text-right { text-align: right; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mb-10 { margin-bottom: 40px; }
+.mt-2 { margin-top: 8px; }
+.mt-8 { margin-top: 32px; }
+.py-4 { padding-top: 16px; padding-bottom: 16px; }
+.tracking-wide { letter-spacing: 0.1em; }
+.text-sm { font-size: 12px; }
+.text-xs { font-size: 11px; }
+.font-medium { font-weight: 500; }
+.italic { font-style: italic; }
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.border-b { border-bottom: 1px solid rgba(255,255,255,0.03); }
+.border-b:last-child { border-bottom: none; }
+.border-dark { border-color: rgba(255,255,255,0.03); }
+
+.opacity-75 { opacity: 0.75; }
+
+.ledger-priority {
+  background: rgba(245, 101, 101, 0.05); /* very faint red */
+  margin: 0 -24px;
+  padding: 16px 24px;
+}
+
+.text-status-priority { color: var(--status-priority); }
+.text-status-active { color: var(--status-active); }
+
+.border-l-2 { border-left-width: 2px; border-left-style: solid; }
+.border-text-tertiary { border-color: var(--text-tertiary); }
+.border-transparent { border-color: transparent; }
+.pl-4 { padding-left: 16px; }
+
+.calendar-cell {
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.calendar-cell:hover {
+  background-color: var(--bg-panel-hover);
+}
+
+.cell-expanded {
+  background-color: var(--bg-panel-hover);
+  border: 1px solid var(--accent-blue) !important;
+}
+
+.task-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 10px;
+  border-radius: 6px;
+  resize: vertical;
+  min-height: 80px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: border-color 0.2s ease;
+}
+
+.task-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.btn-small {
+  padding: 4px 12px;
+  font-size: 10px;
+  background: var(--accent-blue);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-small:hover {
+  opacity: 0.9;
+}
+
+.mini-date {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  height: 24px;
+  width: 24px;
+  line-height: 24px;
+  margin: auto;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mini-date:hover:not(.is-today) {
+  background-color: var(--bg-panel-hover);
+}
+
+.mini-date.is-today {
+  background-color: var(--accent-blue);
+  color: #fff;
+  opacity: 1;
+}

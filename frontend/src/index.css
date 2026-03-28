@@ -1,38 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Color Palette - Premium Modern Dark */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #13131f;
-  --glass-bg: rgba(25, 25, 35, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  /* Core Colors */
+  --bg-base: #090B10;      /* Deepest space background */
+  --bg-panel: #12151E;     /* Slightly lighter for cards/sidebar */
+  --bg-panel-hover: #1A1E2B;
   
-  --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  /* Text Colors */
+  --text-primary: #F0F3F9; /* Off-white for max readability but soft on eyes */
+  --text-secondary: #8B949E; /* Classic technical gray */
+  --text-tertiary: #52596A;  /* Dimmer gray for subtle borders/text */
   
-  --accent-primary: #4facfe;
-  --accent-secondary: #00f2fe;
-  --accent-glow: rgba(79, 172, 254, 0.4);
+  /* Accents */
+  --accent-blue: #63B3ED;    /* Soft cyan/blue for charts and active states */
+  --accent-blue-dim: rgba(99, 179, 237, 0.15);
+  --accent-purple: #9F7AEA;  /* Secondary accent if needed */
   
-  --success: #10b981;
-  --success-glow: rgba(16, 185, 129, 0.3);
+  /* Status Colors */
+  --status-active: #48BB78;
+  --status-priority: #F56565;
+  --status-queued: #4A5568;
+
+  /* Layout */
+  --sidebar-w: 240px;
+  --topbar-h: 70px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
   
-  --danger: #ef4444;
-  
-  /* Typography */
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Outfit', system-ui, sans-serif;
-  
-  /* Utilities */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-  
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
-  --shadow-glow: 0 0 20px var(--accent-glow);
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
 }
 
 * {
@@ -42,43 +40,127 @@
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--bg-base);
   color: var(--text-primary);
-  line-height: 1.5;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
-  overflow-x: hidden;
-  
-  /* Animated subtle background gradient */
-  background: radial-gradient(circle at 15% 50%, rgba(79, 172, 254, 0.15), transparent 25%),
-              radial-gradient(circle at 85% 30%, rgba(0, 242, 254, 0.15), transparent 25%);
-  background-color: var(--bg-primary);
-  background-attachment: fixed;
+  line-height: 1.5;
 }
 
-::selection {
-  background-color: var(--accent-primary);
-  color: white;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
+
+/* Layout Specifics */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Reusable Components */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--border-radius-md);
+  padding: 24px;
+}
+
+/* Typography Classes */
+.text-h1 { font-size: 48px; font-weight: 300; letter-spacing: -0.04em; }
+.text-h2 { font-size: 28px; font-weight: 600; }
+.text-h3 { font-size: 16px; font-weight: 600; letter-spacing: 0.05em; color: var(--text-secondary); }
+.text-h4 { font-size: 14px; font-weight: 600; }
+.text-muted { color: var(--text-secondary); }
+.text-dim { color: var(--text-tertiary); }
+.font-space { font-family: 'Space Grotesk', sans-serif; }
+
+/* Buttons & Interactive */
+.btn {
+  background: var(--bg-panel-hover);
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--border-radius-sm);
+  padding: 8px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn:hover {
+  background: var(--accent-blue-dim);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: var(--bg-base);
+  border-color: var(--accent-blue);
+}
+
+.btn-primary:hover {
+  background: #90CDF4; /* lighter blue */
+  color: var(--bg-base);
+}
+
+/* Status Badges */
+.badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.badge-active { border-color: var(--status-active); color: var(--status-active); }
+.badge-priority { border-color: var(--status-priority); color: var(--status-priority); }
+.badge-queued { border-color: var(--text-tertiary); color: var(--text-secondary); }
+
+/* Layout Grid Utilities */
+.flex-row { display: flex; align-items: center; }
+.flex-col { display: flex; flex-direction: column; }
+.space-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.gap-6 { gap: 24px; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-secondary);
-  border-radius: var(--radius-full);
-  border: 1px solid var(--glass-border);
+  background: var(--text-tertiary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+/* Simple animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
 }

@@ -1,23 +1,24 @@
-import React from 'react'
-import './App.css'
-import YearGoals from './components/YearGoals'
-import MonthMonitor from './components/MonthMonitor'
-import DayTasks from './components/DayTasks'
-import Navbar from './components/Navbar'
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Day from './pages/Day';
+import Week from './pages/Week';
+import Month from './pages/Month';
+import Year from './pages/Year';
+import Timer from './pages/Timer';
+import './index.css';
 
-const App = () => {
-  const [currentView, setCurrentView] = React.useState('yearly');
-
+function App() {
   return (
-    <div className="app-container">
-      <Navbar currentView={currentView} setCurrentView={setCurrentView} />
-      <main className="main-content">
-        {currentView === 'yearly' && <YearGoals />}
-        {currentView === 'monthly' && <MonthMonitor />}
-        {currentView === 'daily' && <DayTasks />}
-      </main>
-    </div>
-  )
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Day />} />
+        <Route path="/week" element={<Week />} />
+        <Route path="/month" element={<Month />} />
+        <Route path="/year" element={<Year />} />
+        <Route path="/timer" element={<Timer />} />
+      </Routes>
+    </Layout>
+  );
 }
 
-export default App
+export default App;

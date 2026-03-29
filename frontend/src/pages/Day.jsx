@@ -1,5 +1,7 @@
+import { useState, useEffect } from 'react';
 import { LineChart, Line, BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Bot, RefreshCw } from 'lucide-react';
+import { fetchActivityLogs } from '../api';
 import './Views.css';
 
 const hourlyData = [
@@ -10,6 +12,11 @@ const hourlyData = [
 ];
 
 export default function Day() {
+  const [logs, setLogs] = useState([]);
+
+  useEffect(() => {
+    fetchActivityLogs().then(data => setLogs(data)).catch(err => console.error(err));
+  }, []);
   return (
     <div className="view-container fade-in">
       {/* Header section */}
@@ -58,45 +65,23 @@ export default function Day() {
             </div>
             <hr className="divider" style={{borderColor: 'rgba(255,255,255,0.02)'}}/>
             
-            <div className="ledger-row flex-row space-between py-4 border-b border-dark">
-                <span className="text-dim font-space" style={{width: '60px'}}>08:00</span>
-                <div className="flex-col flex-1">
-                    <span className="font-space font-medium text-sm">SYSTEM INITIALIZATION & PLANNING</span>
-                    <span className="text-dim text-xs italic">Define core architectural pillars for the quarterly review.</span>
-                </div>
-                <span style={{width: '100px'}}><span className="badge badge-queued">COMPLETE</span></span>
-                <span className="text-right font-space" style={{width: '60px'}}>1.2x</span>
-            </div>
-
-            <div className="ledger-row flex-row space-between py-4 border-b border-dark">
-                <span className="text-dim font-space" style={{width: '60px'}}>10:30</span>
-                <div className="flex-col flex-1">
-                    <span className="font-space font-medium text-sm text-primary">CAD DRAFTING: SECTOR 7G MODULES</span>
-                    <span className="text-dim text-xs italic">High-density technical drafting. Avoid all external comms.</span>
-                </div>
-                <span style={{width: '100px'}}><span className="badge badge-active">ACTIVE</span></span>
-                <span className="text-right font-space" style={{width: '60px'}}>0.9x</span>
-            </div>
-
-            <div className="ledger-row flex-row space-between py-4 border-b border-dark">
-                <span className="text-dim font-space" style={{width: '60px'}}>13:15</span>
-                <div className="flex-col flex-1">
-                    <span className="font-space font-medium text-sm text-secondary">STAKEHOLDER SYNC: INFRASTRUCTURE</span>
-                    <span className="text-dim text-xs italic">Coordinate with structural engineers on load-bearing.</span>
-                </div>
-                <span style={{width: '100px'}}><span className="badge badge-queued">QUEUED</span></span>
-                <span className="text-right font-space text-dim" style={{width: '60px'}}>--</span>
-            </div>
-
-            <div className="ledger-row flex-row space-between py-4 ledger-priority">
-                <span className="text-status-priority font-space" style={{width: '60px'}}>15:00</span>
-                <div className="flex-col flex-1">
-                    <span className="font-space font-medium text-sm text-status-priority">CRITICAL: BUDGETARY LEDGER RECONCILIATION</span>
-                    <span className="text-status-priority text-xs opacity-75">Precision math required. Full focus mode engaged.</span>
-                </div>
-                <span style={{width: '100px'}}><span className="badge badge-priority">PRIORITY</span></span>
-                <span className="text-right font-space text-status-priority" style={{width: '60px'}}>2.4x</span>
-            </div>
+            {logs.length === 0 ? (
+                <div className="ledger-row py-4 text-center text-dim">No activity logs found for today.</div>
+            ) : (
+                logs.map(log => (
+                    <div key={log.id} className={`ledger-row flex-row space-between py-4 border-b border-dark ${log.status === 'PRIORITY' ? 'ledger-priority' : ''}`}>
+                        <span className={`font-space ${log.status === 'PRIORITY' ? 'text-status-priority' : 'text-dim'}`} style={{width: '60px'}}>{log.time.substring(0,5)}</span>
+                        <div className="flex-col flex-1">
+                            <span className={`font-space font-medium text-sm ${log.status === 'PRIORITY' ? 'text-status-priority' : log.status === 'ACTIVE' ? 'text-primary' : ''}`}>{log.title}</span>
+                            <span className={`text-xs italic ${log.status === 'PRIORITY' ? 'text-status-priority opacity-75' : 'text-dim'}`}>{log.description}</span>
+                        </div>
+                        <span style={{width: '100px'}}>
+                            <span className={`badge badge-${log.status.toLowerCase()}`}>{log.status}</span>
+                        </span>
+                        <span className={`text-right font-space ${log.status === 'PRIORITY' ? 'text-status-priority' : ''}`} style={{width: '60px'}}>{log.velocity}x</span>
+                    </div>
+                ))
+            )}
           </div>
         </div>
 

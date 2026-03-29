@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BarChart, Bar, ResponsiveContainer, XAxis, Tooltip, CartesianGrid } from 'recharts';
+import { fetchTasks, createTask, updateTask } from '../api';
 import './Views.css';
 
 const intensityData = [
@@ -22,10 +23,25 @@ const weekDays = [
 export default function Week() {
   const navigate = useNavigate();
   const [expandedDay, setExpandedDay] = useState(null);
-  const [tasks, setTasks] = useState({
-     1: [{ id: 1, text: "Client Sync at 10AM", completed: false }],
-     4: [{ id: 2, text: "Deploy Ledger 2.0", completed: true }]
-  });
+  const [tasks, setTasks] = useState({});
+
+  useEffect(() => {
+    const loadTasks = async () => {
+      try {
+        const data = await fetchTasks();
+        const grouped = {};
+        data.forEach(t => {
+            if (!t.date) return;
+            const dayStr = t.date.split('-')[2];
+            const dayId = parseInt(dayStr, 10);
+            if (!grouped[dayId]) grouped[dayId] = [];
+            grouped[dayId].push({ id: t.id, text: t.title, completed: t.status === 'completed' });
+        });
+        setTasks(grouped);
+      } catch(err) { console.error(err); }
+    };
+    loadTasks();
+  }, []);
 
   const handleDayClick = (id) => {
     setExpandedDay(expandedDay === id ? null : id);
@@ -36,15 +52,28 @@ export default function Week() {
     navigate('/');
   };
 
-  const addTask = (dayId, text) => {
-    const newTasks = tasks[dayId] ? [...tasks[dayId]] : [];
-    newTasks.push({ id: Date.now(), text, completed: false });
-    setTasks({ ...tasks, [dayId]: newTasks });
+  const addTask = async (dayId, text) => {
+    try {
+      const payload = { title: text, description: '', status: 'pending', date: `2026-09-${String(dayId).padStart(2, '0')}` };
+      const created = await createTask(payload);
+      
+      const newTasks = tasks[dayId] ? [...tasks[dayId]] : [];
+      newTasks.push({ id: created.id, text: created.title, completed: false });
+      setTasks({ ...tasks, [dayId]: newTasks });
+    } catch(err) { console.error(err); }
   };
 
-  const toggleTask = (dayId, taskId) => {
-    const newTasks = tasks[dayId].map(t => t.id === taskId ? { ...t, completed: !t.completed } : t);
-    setTasks({ ...tasks, [dayId]: newTasks });
+  const toggleTask = async (dayId, taskId) => {
+    try {
+      const taskObj = tasks[dayId].find(t => t.id === taskId);
+      if(!taskObj) return;
+      
+      const newStatus = taskObj.completed ? 'pending' : 'completed';
+      await updateTask(taskId, { status: newStatus });
+      
+      const newTasks = tasks[dayId].map(t => t.id === taskId ? { ...t, completed: !t.completed } : t);
+      setTasks({ ...tasks, [dayId]: newTasks });
+    } catch(err) { console.error(err); }
   };
 
   return (

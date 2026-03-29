@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw } from 'lucide-react';
+import { createTimerSession } from '../api';
 import './Views.css';
 
 export default function Timer() {
@@ -14,10 +15,18 @@ export default function Timer() {
       interval = setInterval(() => setTimeLeft(prev => prev - 1), 1000);
     } else if (timeLeft === 0 && isRunning) {
       setIsRunning(false);
-      // Optional: Play a sound here or trigger notification
+      // Log session to backend
+      const duration = Math.floor(initialTime / 60);
+      if (duration > 0) {
+          createTimerSession({
+              session_type: activeTab,
+              duration_minutes: duration,
+              date: new Date().toISOString().split('T')[0]
+          }).catch(err => console.error("Failed to save session:", err));
+      }
     }
     return () => clearInterval(interval);
-  }, [isRunning, timeLeft]);
+  }, [isRunning, timeLeft, activeTab, initialTime]);
 
   const toggleTimer = () => {
     if (timeLeft > 0) setIsRunning(!isRunning);
